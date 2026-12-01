@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Aesthetic Furniture | Premium Furniture</title>
+  <meta name="description" content="Discover thoughtfully designed premium furniture at Aesthetic Furniture.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#202020;--muted:#777;--line:#e9e9e9;--red:#a6292e;--soft:#f7f6f4;--teal:#2c777a}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:#fff;color:var(--ink);font-family:"DM Sans",Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .topbar{height:91px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 4.2%;position:relative;background:#fff}
+    .socials{display:flex;align-items:center;gap:19px}
+    .socials a{display:inline-flex;width:17px;height:20px;align-items:center;justify-content:center;color:#171717;transition:color .2s}
+    .socials a:hover{color:var(--red)}
+    .socials svg{width:16px;height:16px;fill:currentColor}
+    .brand{text-align:center;line-height:1}
+    .brand-main{font-family:"Jost",sans-serif;font-size:39px;letter-spacing:4px;font-weight:500;color:var(--red)}
+    .brand-sub{font-family:"Jost",sans-serif;font-size:16px;letter-spacing:10px;margin:9px 0 0 10px;color:#303030}
+    .top-spacer{justify-self:end}
+    .nav-wrap{border-bottom:1px solid var(--line);border-top:1px solid #fafafa}
+    .nav{min-height:59px;display:flex;justify-content:center;align-items:center;gap:clamp(24px,5vw,76px);padding:10px 20px;flex-wrap:wrap}
+    .nav a{font-family:"Jost",sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:1.25px;white-space:nowrap;position:relative;padding:8px 0}
+    .nav a:after{content:"";position:absolute;left:0;bottom:1px;width:0;height:1px;background:var(--red);transition:width .25s}
+    .nav a:hover:after,.nav a.active:after{width:100%}
+    .hero{min-height:570px;height:min(67vw,690px);max-height:690px;position:relative;display:flex;align-items:center;background:#777 url("https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2200&q=88") center 55%/cover no-repeat}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.56),rgba(0,0,0,.18) 58%,rgba(0,0,0,.04))}
+    .hero-content{position:relative;color:#fff;max-width:680px;margin-left:8%;padding:55px 25px 55px 0}
+    .eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase;margin:0 0 18px;color:#eee}
+    .hero h1{font-family:"Jost",sans-serif;font-size:clamp(38px,5vw,66px);font-weight:400;line-height:1.08;margin:0 0 20px;letter-spacing:.3px}
+    .hero p{font-size:15px;line-height:1.8;max-width:520px;color:#f1f1f1;margin:0 0 30px}
+    .primary-btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);color:#fff;padding:15px 27px;min-height:48px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;border:1px solid var(--red);transition:.25s}
+    .primary-btn:hover{background:#fff;color:var(--red)}
+    .section{padding:75px 5.6% 85px;scroll-margin-top:20px}
+    .section-head{text-align:center;margin-bottom:35px}
+    .section-kicker{font-family:"Jost",sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin:0 0 10px}
+    .section-head h2{font-family:"Jost",sans-serif;font-weight:400;font-size:35px;letter-spacing:.6px;margin:0 0 12px}
+    .section-head p{font-size:13px;color:var(--muted);margin:0}
+    .filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:0 auto 34px}
+    .filter-btn{border:1px solid #dedede;background:#fff;padding:10px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:#555;cursor:pointer;transition:.2s}
+    .filter-btn:hover,.filter-btn.active{background:#242424;border-color:#242424;color:#fff}
+    .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 19px}
+    .product-card{min-width:0}
+    .product-image{position:relative;overflow:hidden;background:#f1efec;aspect-ratio:1/1.08}
+    .product-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .55s}
+    .image-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;color:#999;font-size:12px;letter-spacing:.5px;background:linear-gradient(135deg,#f5f3f0,#ebe8e3)}
+    .image-placeholder strong{font-family:"Jost",sans-serif;font-size:16px;font-weight:400;color:#777}
+    .image-placeholder code{font-size:10px;color:#999;overflow-wrap:anywhere}
+    .product-card:hover .product-image img{transform:scale(1.045)}
+    .product-info{padding:15px 3px 0}
+    .product-category{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#999;margin:0 0 7px}
+    .product-name{font-family:"Jost",sans-serif;font-size:19px;font-weight:400;margin:0 0 7px}
+    .product-price{font-size:12px;letter-spacing:.35px;color:var(--red);font-weight:600;margin:0}
+
+    .product-image{cursor:zoom-in}
+    .product-image:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+    .gallery-modal{position:fixed;inset:0;z-index:1000;background:rgba(15,15,15,.94);display:none;align-items:center;justify-content:center;padding:24px}
+    .gallery-modal.open{display:flex}
+    .gallery-dialog{width:min(100%,1050px);max-height:100%;display:flex;flex-direction:column;align-items:center;position:relative}
+    .gallery-top{width:100%;display:flex;align-items:center;justify-content:space-between;color:#fff;margin-bottom:12px;gap:16px}
+    .gallery-title{font-family:"Jost",sans-serif;font-size:19px;font-weight:400;letter-spacing:.5px}
+    .gallery-counter{font-size:12px;color:#ccc;white-space:nowrap}
+    .gallery-close{border:1px solid #777;background:transparent;color:#fff;width:40px;height:40px;font-size:25px;line-height:1;cursor:pointer;border-radius:50%}
+    .gallery-stage{width:100%;height:min(68vh,690px);display:flex;align-items:center;justify-content:center;position:relative}
+    .gallery-stage img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+    .gallery-stage .image-placeholder{position:relative;inset:auto;width:min(100%,650px);height:100%;min-height:220px}
+    .gallery-arrow{position:absolute;top:50%;transform:translateY(-50%);border:1px solid #777;background:rgba(0,0,0,.35);color:#fff;width:44px;height:52px;font-size:27px;cursor:pointer}
+    .gallery-prev{left:10px}.gallery-next{right:10px}
+    .gallery-thumbs{display:flex;gap:9px;justify-content:center;overflow-x:auto;max-width:100%;padding:14px 4px 3px}
+    .gallery-thumb{width:64px;height:54px;flex:0 0 auto;border:2px solid transparent;background:#333;padding:0;cursor:pointer;opacity:.65}
+    .gallery-thumb.active{border-color:#fff;opacity:1}
+    .gallery-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+    .gallery-hint{font-size:11px;color:#aaa;margin:10px 0 0}
+    @media(max-width:600px){.gallery-modal{padding:14px}.gallery-stage{height:58vh}.gallery-arrow{width:36px;height:44px;font-size:22px}.gallery-thumb{width:54px;height:46px}}
+
+    .empty-state{grid-column:1/-1;text-align:center;padding:60px 20px;color:#777}
+    .footer{background:#f6f5f3;padding:45px 6% 34px;text-align:center}
+    .footer-brand{font-family:"Jost",sans-serif;font-size:27px;letter-spacing:3px;color:var(--red);margin:0 0 5px}
+    .footer-sub{font-family:"Jost",sans-serif;font-size:10px;letter-spacing:6px;margin:0 0 20px}
+    .footer p{font-size:12px;color:#777;line-height:1.8;margin:0 auto 17px;max-width:540px}
+    .footer-social{display:flex;justify-content:center;gap:18px;margin-top:20px}
+    .footer-social a{color:#444}
+    .location{padding:43px 20px 50px;text-align:center;background:#fff}
+    .location h2{font-family:"Jost",sans-serif;font-weight:400;font-size:29px;margin:0 0 10px}
+    .location p{font-size:13px;color:#777;margin:0 0 22px}
+    .location .primary-btn{padding:13px 24px}
+    .floating-contact{position:fixed;right:22px;bottom:22px;z-index:20;display:flex;flex-direction:column;gap:12px}
+    .float-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 16px #0002;transition:transform .2s}
+    .float-btn:hover{transform:translateY(-3px)}
+    .float-btn svg{width:27px;height:27px;fill:currentColor}
+    .whatsapp{background:#25D366}.messenger{background:#0866ff}
+    .mobile-note{display:none}
+    @media(max-width:1050px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.nav{gap:25px}}
+    @media(max-width:700px){
+      .topbar{height:78px;padding:0 18px}.brand-main{font-size:29px;letter-spacing:3px}.brand-sub{font-size:12px;letter-spacing:7px;margin-top:7px;margin-left:7px}
+      .socials{gap:12px}.socials svg{width:15px;height:15px}
+      .nav{gap:8px 20px;padding:12px 12px}.nav a{font-size:11px;letter-spacing:.8px}
+      .hero{height:590px;min-height:490px;background-position:58% center}.hero:before{background:linear-gradient(90deg,rgba(0,0,0,.62),rgba(0,0,0,.22))}
+      .hero-content{margin-left:6%;padding-right:20px}.hero h1{font-size:43px}.hero p{font-size:13px;max-width:360px}
+      .section{padding:57px 4.5% 65px}.section-head h2{font-size:30px}.filters{gap:7px;margin-bottom:25px}
+      .filter-btn{padding:9px 12px;font-size:10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:27px 12px}
+      .product-info{padding-top:11px}.product-name{font-size:17px}.product-category{font-size:9px}
+      .floating-contact{right:14px;bottom:15px;gap:9px}.float-btn{width:49px;height:49px}
+      .footer{padding:38px 20px 28px}
+    }
+    @media(max-width:380px){.nav{gap:7px 13px}.nav a{font-size:10px}.product-grid{gap:24px 9px}.product-name{font-size:16px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <div class="socials" aria-label="Social media">
+        <a href="https://www.facebook.com/profile.php?id=61590320051849" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.1H7.3V13h2.8v8h3.4z"/></svg>
+        </a>
+        <a href="#" id="instagramTop" aria-label="Instagram (add your link)">
+          <svg viewBox="0 0 24 24"><path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/></svg>
+        </a>
+      </div>
+      <a class="brand" href="#" aria-label="Aesthetic Furniture home">
+        <div class="brand-main">AESTHETIC</div>
+        <div class="brand-sub">FURNITURE</div>
+      </a>
+      <div class="top-spacer"></div>
+    </div>
+    <div class="nav-wrap">
+      <nav class="nav" aria-label="Product categories">
+        <a href="#products" data-category="Sofa">Sofa</a>
+        <a href="#products" data-category="Bed">Bed</a>
+        <a href="#products" data-category="Dining">Dining</a>
+        <a href="#products" data-category="Center Table">Center Table</a>
+        <a href="#products" data-category="Chair">Chair</a>
+        <a href="#products" data-category="Almira">Almira</a>
+        <a href="#products" data-category="Dressing Table">Dressing Table</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Premium furniture">
+      <div class="hero-content">
+        <p class="eyebrow">Aesthetic Furniture · Dhaka</p>
+        <h1>Beautiful Living.<br>Thoughtfully Designed.</h1>
+        <p>Bring timeless elegance and everyday comfort into your home with furniture crafted to make every space feel special.</p>
+        <a class="primary-btn" href="#products">View Products</a>
+      </div>
+    </section>
+
+    <section class="section" id="products">
+      <div class="section-head">
+        <p class="section-kicker">Explore Our Collection</p>
+        <h2>Furniture for Every Space</h2>
+        <p>Discover designs that bring comfort, character and elegance to your home.</p>
+      </div>
+      <div class="filters" id="filters" aria-label="Filter products"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">AESTHETIC</div>
+    <div class="footer-sub">FURNITURE</div>
+    <p>Thoughtfully selected furniture for modern living. Visit our showroom and discover a style that feels like home.</p>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/profile.php?id=61590320051849" target="_blank" rel="noopener">Facebook</a>
+      <span>·</span>
+      <a href="#" id="instagramFooter">Instagram</a>
+    </div>
+    <p style="margin-top:22px;font-size:10px">© <span id="year"></span> Aesthetic Furniture. All rights reserved.</p>
+  </footer>
+
+  <section class="location" id="location">
+    <h2>Our Location</h2>
+    <p>Visit Aesthetic Furniture, Uttara, Dhaka.</p>
+    <a class="primary-btn" href="https://share.google/LZ038EgFkaXZejfME" target="_blank" rel="noopener">View Location on Google Maps</a>
+  </section>
+
+  <div class="floating-contact" aria-label="Contact us">
+    <a class="float-btn whatsapp" href="https://wa.me/8801604276149" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      <svg viewBox="0 0 32 32"><path d="M16.02 3A12.9 12.9 0 0 0 4.9 22.43L3.2 28.7l6.42-1.68A12.9 12.9 0 1 0 16.02 3zm0 2.1a10.8 10.8 0 0 1 0 21.6c-1.8 0-3.56-.45-5.13-1.3l-.37-.2-3.8.99 1.02-3.7-.22-.38A10.8 10.8 0 0 1 16.02 5.1zm-4.55 5.7c-.25 0-.66.1-1.01.48-.35.38-1.33 1.3-1.33 3.17s1.36 3.68 1.55 3.94c.19.25 2.63 4.2 6.5 5.72 3.22 1.27 3.88 1.02 4.58.95.7-.06 2.25-.92 2.57-1.81.32-.89.32-1.65.22-1.81-.1-.16-.35-.25-.73-.44-.38-.19-2.25-1.11-2.6-1.24-.35-.13-.6-.19-.86.19-.25.38-.98 1.24-1.2 1.49-.22.25-.44.29-.82.1-.38-.19-1.6-.59-3.05-1.88-1.13-1.01-1.9-2.25-2.12-2.63-.22-.38-.02-.58.17-.77.17-.17.38-.44.57-.67.19-.22.25-.38.38-.63.13-.25.06-.48-.03-.67-.1-.19-.86-2.06-1.18-2.82-.31-.73-.63-.63-.86-.64h-.73z"/></svg>
+    </a>
+    <a class="float-btn messenger" href="https://m.me/61590320051849" target="_blank" rel="noopener" aria-label="Message us on Messenger">
+      <svg viewBox="0 0 32 32"><path d="M16 2.5C8.4 2.5 2.5 8.1 2.5 15c0 3.9 1.9 7.4 4.9 9.7v4.8l4.5-2.5c1.3.4 2.7.6 4.1.6 7.6 0 13.5-5.6 13.5-12.5S23.6 2.5 16 2.5zm1.3 16.8-3.4-3.6-6.6 3.6 7.3-7.7 3.5 3.6 6.5-3.6-7.3 7.7z"/></svg>
+    </a>
+  </div>
+
+
+  <div class="gallery-modal" id="galleryModal" aria-hidden="true">
+    <div class="gallery-dialog" role="dialog" aria-modal="true" aria-label="Product image gallery">
+      <div class="gallery-top">
+        <div class="gallery-title" id="galleryTitle">Product</div>
+        <div style="display:flex;align-items:center;gap:14px">
+          <span class="gallery-counter" id="galleryCounter">1 / 1</span>
+          <button class="gallery-close" id="galleryClose" type="button" aria-label="Close gallery">×</button>
+        </div>
+      </div>
+      <div class="gallery-stage" id="galleryStage">
+        <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous image">‹</button>
+        <img id="galleryMainImage" src="" alt="">
+        <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next image">›</button>
+      </div>
+      <div class="gallery-thumbs" id="galleryThumbs"></div>
+      <p class="gallery-hint">Use the arrows or select a thumbnail to view more photos</p>
+    </div>
+  </div>
+
+  <script>
+    /*
+      PRODUCT EDITING GUIDE
+      1) Put product photos in the matching subfolder inside "images" beside this index.html file.
+      2) Replace image with the main/cover photo path, for example "images/sofa/sofa-01.jpg".
+      3) To add extra photos to the SAME product, add gallery: ["images/sofa/sofa-01-2.jpg", "images/sofa/sofa-01-3.jpg", "images/sofa/sofa-01-4.jpg"] inside that product object.
+      4) A customer can click a product to open the large photo gallery, use arrows or thumbnails to view its photos, and close the gallery with X or Escape.
+      5) Edit name/category, duplicate an item to add more, or delete an item to remove it.
+      6) There are 50 ready-made entries for EACH of the 7 categories (350 products total).
+      Categories must match one of: Sofa, Bed, Dining, Center Table, Chair, Almira, Dressing Table.
+      If a local image is not found, a sample online furniture photo is shown as a preview.
+    */
+    const products = [
+      { image: "jpg.jpeg", name: "Sofa 01", category: "Sofa" },
+      { image: "images/sofa/sofa-02.jpg", name: "Sofa 02", category: "Sofa" },
+      { image: "images/sofa/sofa-03.jpg", name: "Sofa 03", category: "Sofa" },
+      { image: "images/sofa/sofa-04.jpg", name: "Sofa 04", category: "Sofa" },
+      { image: "images/sofa/sofa-05.jpg", name: "Sofa 05", category: "Sofa" },
+      { image: "images/sofa/sofa-06.jpg", name: "Sofa 06", category: "Sofa" },
+      { image: "images/sofa/sofa-07.jpg", name: "Sofa 07", category: "Sofa" },
+      { image: "images/sofa/sofa-08.jpg", name: "Sofa 08", category: "Sofa" },
+      { image: "images/sofa/sofa-09.jpg", name: "Sofa 09", category: "Sofa" },
+      { image: "images/sofa/sofa-10.jpg", name: "Sofa 10", category: "Sofa" },
+      { image: "images/sofa/sofa-11.jpg", name: "Sofa 11", category: "Sofa" },
+      { image: "images/sofa/sofa-12.jpg", name: "Sofa 12", category: "Sofa" },
+      { image: "images/sofa/sofa-13.jpg", name: "Sofa 13", category: "Sofa" },
+      { image: "images/sofa/sofa-14.jpg", name: "Sofa 14", category: "Sofa" },
+      { image: "images/sofa/sofa-15.jpg", name: "Sofa 15", category: "Sofa" },
+      { image: "images/sofa/sofa-16.jpg", name: "Sofa 16", category: "Sofa" },
+      { image: "images/sofa/sofa-17.jpg", name: "Sofa 17", category: "Sofa" },
+      { image: "images/sofa/sofa-18.jpg", name: "Sofa 18", category: "Sofa" },
+      { image: "images/sofa/sofa-19.jpg", name: "Sofa 19", category: "Sofa" },
+      { image: "images/sofa/sofa-20.jpg", name: "Sofa 20", category: "Sofa" },
+      { image: "images/sofa/sofa-21.jpg", name: "Sofa 21", category: "Sofa" },
+      { image: "images/sofa/sofa-22.jpg", name: "Sofa 22", category: "Sofa" },
+      { image: "images/sofa/sofa-23.jpg", name: "Sofa 23", category: "Sofa" },
+      { image: "images/sofa/sofa-24.jpg", name: "Sofa 24", category: "Sofa" },
+      { image: "images/sofa/sofa-25.jpg", name: "Sofa 25", category: "Sofa" },
+      { image: "images/sofa/sofa-26.jpg", name: "Sofa 26", category: "Sofa" },
+      { image: "images/sofa/sofa-27.jpg", name: "Sofa 27", category: "Sofa" },
+      { image: "images/sofa/sofa-28.jpg", name: "Sofa 28", category: "Sofa" },
+      { image: "images/sofa/sofa-29.jpg", name: "Sofa 29", category: "Sofa" },
+      { image: "images/sofa/sofa-30.jpg", name: "Sofa 30", category: "Sofa" },
+      { image: "images/sofa/sofa-31.jpg", name: "Sofa 31", category: "Sofa" },
+      { image: "images/sofa/sofa-32.jpg", name: "Sofa 32", category: "Sofa" },
+      { image: "images/sofa/sofa-33.jpg", name: "Sofa 33", category: "Sofa" },
+      { image: "images/sofa/sofa-34.jpg", name: "Sofa 34", category: "Sofa" },
+      { image: "images/sofa/sofa-35.jpg", name: "Sofa 35", category: "Sofa" },
+      { image: "images/sofa/sofa-36.jpg", name: "Sofa 36", category: "Sofa" },
+      { image: "images/sofa/sofa-37.jpg", name: "Sofa 37", category: "Sofa" },
+      { image: "images/sofa/sofa-38.jpg", name: "Sofa 38", category: "Sofa" },
+      { image: "images/sofa/sofa-39.jpg", name: "Sofa 39", category: "Sofa" },
+      { image: "images/sofa/sofa-40.jpg", name: "Sofa 40", category: "Sofa" },
+      { image: "images/sofa/sofa-41.jpg", name: "Sofa 41", category: "Sofa" },
+      { image: "images/sofa/sofa-42.jpg", name: "Sofa 42", category: "Sofa" },
+      { image: "images/sofa/sofa-43.jpg", name: "Sofa 43", category: "Sofa" },
+      { image: "images/sofa/sofa-44.jpg", name: "Sofa 44", category: "Sofa" },
+      { image: "images/sofa/sofa-45.jpg", name: "Sofa 45", category: "Sofa" },
+      { image: "images/sofa/sofa-46.jpg", name: "Sofa 46", category: "Sofa" },
+      { image: "images/sofa/sofa-47.jpg", name: "Sofa 47", category: "Sofa" },
+      { image: "images/sofa/sofa-48.jpg", name: "Sofa 48", category: "Sofa" },
+      { image: "images/sofa/sofa-49.jpg", name: "Sofa 49", category: "Sofa" },
+      { image: "images/sofa/sofa-50.jpg", name: "Sofa 50", category: "Sofa" },
+      { image: "images/bed/bed-01.jpg", name: "Bed 01", category: "Bed" },
+      { image: "images/bed/bed-02.jpg", name: "Bed 02", category: "Bed" },
+      { image: "images/bed/bed-03.jpg", name: "Bed 03", category: "Bed" },
+      { image: "images/bed/bed-04.jpg", name: "Bed 04", category: "Bed" },
+      { image: "images/bed/bed-05.jpg", name: "Bed 05", category: "Bed" },
+      { image: "images/bed/bed-06.jpg", name: "Bed 06", category: "Bed" },
+      { image: "images/bed/bed-07.jpg", name: "Bed 07", category: "Bed" },
+      { image: "images/bed/bed-08.jpg", name: "Bed 08", category: "Bed" },
+      { image: "images/bed/bed-09.jpg", name: "Bed 09", category: "Bed" },
+      { image: "images/bed/bed-10.jpg", name: "Bed 10", category: "Bed" },
+      { image: "images/bed/bed-11.jpg", name: "Bed 11", category: "Bed" },
+      { image: "images/bed/bed-12.jpg", name: "Bed 12", category: "Bed" },
+      { image: "images/bed/bed-13.jpg", name: "Bed 13", category: "Bed" },
+      { image: "images/bed/bed-14.jpg", name: "Bed 14", category: "Bed" },
+      { image: "images/bed/bed-15.jpg", name: "Bed 15", category: "Bed" },
+      { image: "images/bed/bed-16.jpg", name: "Bed 16", category: "Bed" },
+      { image: "images/bed/bed-17.jpg", name: "Bed 17", category: "Bed" },
+      { image: "images/bed/bed-18.jpg", name: "Bed 18", category: "Bed" },
+      { image: "images/bed/bed-19.jpg", name: "Bed 19", category: "Bed" },
+      { image: "images/bed/bed-20.jpg", name: "Bed 20", category: "Bed" },
+      { image: "images/bed/bed-21.jpg", name: "Bed 21", category: "Bed" },
+      { image: "images/bed/bed-22.jpg", name: "Bed 22", category: "Bed" },
+      { image: "images/bed/bed-23.jpg", name: "Bed 23", category: "Bed" },
+      { image: "images/bed/bed-24.jpg", name: "Bed 24", category: "Bed" },
+      { image: "images/bed/bed-25.jpg", name: "Bed 25", category: "Bed" },
+      { image: "images/bed/bed-26.jpg", name: "Bed 26", category: "Bed" },
+      { image: "images/bed/bed-27.jpg", name: "Bed 27", category: "Bed" },
+      { image: "images/bed/bed-28.jpg", name: "Bed 28", category: "Bed" },
+      { image: "images/bed/bed-29.jpg", name: "Bed 29", category: "Bed" },
+      { image: "images/bed/bed-30.jpg", name: "Bed 30", category: "Bed" },
+      { image: "images/bed/bed-31.jpg", name: "Bed 31", category: "Bed" },
+      { image: "images/bed/bed-32.jpg", name: "Bed 32", category: "Bed" },
+      { image: "images/bed/bed-33.jpg", name: "Bed 33", category: "Bed" },
+      { image: "images/bed/bed-34.jpg", name: "Bed 34", category: "Bed" },
+      { image: "images/bed/bed-35.jpg", name: "Bed 35", category: "Bed" },
+      { image: "images/bed/bed-36.jpg", name: "Bed 36", category: "Bed" },
+      { image: "images/bed/bed-37.jpg", name: "Bed 37", category: "Bed" },
+      { image: "images/bed/bed-38.jpg", name: "Bed 38", category: "Bed" },
+      { image: "images/bed/bed-39.jpg", name: "Bed 39", category: "Bed" },
+      { image: "images/bed/bed-40.jpg", name: "Bed 40", category: "Bed" },
+      { image: "images/bed/bed-41.jpg", name: "Bed 41", category: "Bed" },
+      { image: "images/bed/bed-42.jpg", name: "Bed 42", category: "Bed" },
+      { image: "images/bed/bed-43.jpg", name: "Bed 43", category: "Bed" },
+      { image: "images/bed/bed-44.jpg", name: "Bed 44", category: "Bed" },
+      { image: "images/bed/bed-45.jpg", name: "Bed 45", category: "Bed" },
+      { image: "images/bed/bed-46.jpg", name: "Bed 46", category: "Bed" },
+      { image: "images/bed/bed-47.jpg", name: "Bed 47", category: "Bed" },
+      { image: "images/bed/bed-48.jpg", name: "Bed 48", category: "Bed" },
+      { image: "images/bed/bed-49.jpg", name: "Bed 49", category: "Bed" },
+      { image: "images/bed/bed-50.jpg", name: "Bed 50", category: "Bed" },
+      { image: "images/dining/dining-01.jpg", name: "Dining 01", category: "Dining" },
+      { image: "images/dining/dining-02.jpg", name: "Dining 02", category: "Dining" },
+      { image: "images/dining/dining-03.jpg", name: "Dining 03", category: "Dining" },
+      { image: "images/dining/dining-04.jpg", name: "Dining 04", category: "Dining" },
+      { image: "images/dining/dining-05.jpg", name: "Dining 05", category: "Dining" },
+      { image: "images/dining/dining-06.jpg", name: "Dining 06", category: "Dining" },
+      { image: "images/dining/dining-07.jpg", name: "Dining 07", category: "Dining" },
+      { image: "images/dining/dining-08.jpg", name: "Dining 08", category: "Dining" },
+      { image: "images/dining/dining-09.jpg", name: "Dining 09", category: "Dining" },
+      { image: "images/dining/dining-10.jpg", name: "Dining 10", category: "Dining" },
+      { image: "images/dining/dining-11.jpg", name: "Dining 11", category: "Dining" },
+      { image: "images/dining/dining-12.jpg", name: "Dining 12", category: "Dining" },
+      { image: "images/dining/dining-13.jpg", name: "Dining 13", category: "Dining" },
+      { image: "images/dining/dining-14.jpg", name: "Dining 14", category: "Dining" },
+      { image: "images/dining/dining-15.jpg", name: "Dining 15", category: "Dining" },
+      { image: "images/dining/dining-16.jpg", name: "Dining 16", category: "Dining" },
+      { image: "images/dining/dining-17.jpg", name: "Dining 17", category: "Dining" },
+      { image: "images/dining/dining-18.jpg", name: "Dining 18", category: "Dining" },
+      { image: "images/dining/dining-19.jpg", name: "Dining 19", category: "Dining" },
+      { image: "images/dining/dining-20.jpg", name: "Dining 20", category: "Dining" },
+      { image: "images/dining/dining-21.jpg", name: "Dining 21", category: "Dining" },
+      { image: "images/dining/dining-22.jpg", name: "Dining 22", category: "Dining" },
+      { image: "images/dining/dining-23.jpg", name: "Dining 23", category: "Dining" },
+      { image: "images/dining/dining-24.jpg", name: "Dining 24", category: "Dining" },
+      { image: "images/dining/dining-25.jpg", name: "Dining 25", category: "Dining" },
+      { image: "images/dining/dining-26.jpg", name: "Dining 26", category: "Dining" },
+      { image: "images/dining/dining-27.jpg", name: "Dining 27", category: "Dining" },
+      { image: "images/dining/dining-28.jpg", name: "Dining 28", category: "Dining" },
+      { image: "images/dining/dining-29.jpg", name: "Dining 29", category: "Dining" },
+      { image: "images/dining/dining-30.jpg", name: "Dining 30", category: "Dining" },
+      { image: "images/dining/dining-31.jpg", name: "Dining 31", category: "Dining" },
+      { image: "images/dining/dining-32.jpg", name: "Dining 32", category: "Dining" },
+      { image: "images/dining/dining-33.jpg", name: "Dining 33", category: "Dining" },
+      { image: "images/dining/dining-34.jpg", name: "Dining 34", category: "Dining" },
+      { image: "images/dining/dining-35.jpg", name: "Dining 35", category: "Dining" },
+      { image: "images/dining/dining-36.jpg", name: "Dining 36", category: "Dining" },
+      { image: "images/dining/dining-37.jpg", name: "Dining 37", category: "Dining" },
+      { image: "images/dining/dining-38.jpg", name: "Dining 38", category: "Dining" },
+      { image: "images/dining/dining-39.jpg", name: "Dining 39", category: "Dining" },
+      { image: "images/dining/dining-40.jpg", name: "Dining 40", category: "Dining" },
+      { image: "images/dining/dining-41.jpg", name: "Dining 41", category: "Dining" },
+      { image: "images/dining/dining-42.jpg", name: "Dining 42", category: "Dining" },
+      { image: "images/dining/dining-43.jpg", name: "Dining 43", category: "Dining" },
+      { image: "images/dining/dining-44.jpg", name: "Dining 44", category: "Dining" },
+      { image: "images/dining/dining-45.jpg", name: "Dining 45", category: "Dining" },
+      { image: "images/dining/dining-46.jpg", name: "Dining 46", category: "Dining" },
+      { image: "images/dining/dining-47.jpg", name: "Dining 47", category: "Dining" },
+      { image: "images/dining/dining-48.jpg", name: "Dining 48", category: "Dining" },
+      { image: "images/dining/dining-49.jpg", name: "Dining 49", category: "Dining" },
+      { image: "images/dining/dining-50.jpg", name: "Dining 50", category: "Dining" },
+      { image: "images/center-table/center-table-01.jpg", name: "Center Table 01", category: "Center Table" },
+      { image: "images/center-table/center-table-02.jpg", name: "Center Table 02", category: "Center Table" },
+      { image: "images/center-table/center-table-03.jpg", name: "Center Table 03", category: "Center Table" },
+      { image: "images/center-table/center-table-04.jpg", name: "Center Table 04", category: "Center Table" },
+      { image: "images/center-table/center-table-05.jpg", name: "Center Table 05", category: "Center Table" },
+      { image: "images/center-table/center-table-06.jpg", name: "Center Table 06", category: "Center Table" },
+      { image: "images/center-table/center-table-07.jpg", name: "Center Table 07", category: "Center Table" },
+      { image: "images/center-table/center-table-08.jpg", name: "Center Table 08", category: "Center Table" },
+      { image: "images/center-table/center-table-09.jpg", name: "Center Table 09", category: "Center Table" },
+      { image: "images/center-table/center-table-10.jpg", name: "Center Table 10", category: "Center Table" },
+      { image: "images/center-table/center-table-11.jpg", name: "Center Table 11", category: "Center Table" },
+      { image: "images/center-table/center-table-12.jpg", name: "Center Table 12", category: "Center Table" },
+      { image: "images/center-table/center-table-13.jpg", name: "Center Table 13", category: "Center Table" },
+      { image: "images/center-table/center-table-14.jpg", name: "Center Table 14", category: "Center Table" },
+      { image: "images/center-table/center-table-15.jpg", name: "Center Table 15", category: "Center Table" },
+      { image: "images/center-table/center-table-16.jpg", name: "Center Table 16", category: "Center Table" },
+      { image: "images/center-table/center-table-17.jpg", name: "Center Table 17", category: "Center Table" },
+      { image: "images/center-table/center-table-18.jpg", name: "Center Table 18", category: "Center Table" },
+      { image: "images/center-table/center-table-19.jpg", name: "Center Table 19", category: "Center Table" },
+      { image: "images/center-table/center-table-20.jpg", name: "Center Table 20", category: "Center Table" },
+      { image: "images/center-table/center-table-21.jpg", name: "Center Table 21", category: "Center Table" },
+      { image: "images/center-table/center-table-22.jpg", name: "Center Table 22", category: "Center Table" },
+      { image: "images/center-table/center-table-23.jpg", name: "Center Table 23", category: "Center Table" },
+      { image: "images/center-table/center-table-24.jpg", name: "Center Table 24", category: "Center Table" },
+      { image: "images/center-table/center-table-25.jpg", name: "Center Table 25", category: "Center Table" },
+      { image: "images/center-table/center-table-26.jpg", name: "Center Table 26", category: "Center Table" },
+      { image: "images/center-table/center-table-27.jpg", name: "Center Table 27", category: "Center Table" },
+      { image: "images/center-table/center-table-28.jpg", name: "Center Table 28", category: "Center Table" },
+      { image: "images/center-table/center-table-29.jpg", name: "Center Table 29", category: "Center Table" },
+      { image: "images/center-table/center-table-30.jpg", name: "Center Table 30", category: "Center Table" },
+      { image: "images/center-table/center-table-31.jpg", name: "Center Table 31", category: "Center Table" },
+      { image: "images/center-table/center-table-32.jpg", name: "Center Table 32", category: "Center Table" },
+      { image: "images/center-table/center-table-33.jpg", name: "Center Table 33", category: "Center Table" },
+      { image: "images/center-table/center-table-34.jpg", name: "Center Table 34", category: "Center Table" },
+      { image: "images/center-table/center-table-35.jpg", name: "Center Table 35", category: "Center Table" },
+      { image: "images/center-table/center-table-36.jpg", name: "Center Table 36", category: "Center Table" },
+      { image: "images/center-table/center-table-37.jpg", name: "Center Table 37", category: "Center Table" },
+      { image: "images/center-table/center-table-38.jpg", name: "Center Table 38", category: "Center Table" },
+      { image: "images/center-table/center-table-39.jpg", name: "Center Table 39", category: "Center Table" },
+      { image: "images/center-table/center-table-40.jpg", name: "Center Table 40", category: "Center Table" },
+      { image: "images/center-table/center-table-41.jpg", name: "Center Table 41", category: "Center Table" },
+      { image: "images/center-table/center-table-42.jpg", name: "Center Table 42", category: "Center Table" },
+      { image: "images/center-table/center-table-43.jpg", name: "Center Table 43", category: "Center Table" },
+      { image: "images/center-table/center-table-44.jpg", name: "Center Table 44", category: "Center Table" },
+      { image: "images/center-table/center-table-45.jpg", name: "Center Table 45", category: "Center Table" },
+      { image: "images/center-table/center-table-46.jpg", name: "Center Table 46", category: "Center Table" },
+      { image: "images/center-table/center-table-47.jpg", name: "Center Table 47", category: "Center Table" },
+      { image: "images/center-table/center-table-48.jpg", name: "Center Table 48", category: "Center Table" },
+      { image: "images/center-table/center-table-49.jpg", name: "Center Table 49", category: "Center Table" },
+      { image: "images/center-table/center-table-50.jpg", name: "Center Table 50", category: "Center Table" },
+      { image: "images/chair/chair-01.jpg", name: "Chair 01", category: "Chair" },
+      { image: "images/chair/chair-02.jpg", name: "Chair 02", category: "Chair" },
+      { image: "images/chair/chair-03.jpg", name: "Chair 03", category: "Chair" },
+      { image: "images/chair/chair-04.jpg", name: "Chair 04", category: "Chair" },
+      { image: "images/chair/chair-05.jpg", name: "Chair 05", category: "Chair" },
+      { image: "images/chair/chair-06.jpg", name: "Chair 06", category: "Chair" },
+      { image: "images/chair/chair-07.jpg", name: "Chair 07", category: "Chair" },
+      { image: "images/chair/chair-08.jpg", name: "Chair 08", category: "Chair" },
+      { image: "images/chair/chair-09.jpg", name: "Chair 09", category: "Chair" },
+      { image: "images/chair/chair-10.jpg", name: "Chair 10", category: "Chair" },
+      { image: "images/chair/chair-11.jpg", name: "Chair 11", category: "Chair" },
+      { image: "images/chair/chair-12.jpg", name: "Chair 12", category: "Chair" },
+      { image: "images/chair/chair-13.jpg", name: "Chair 13", category: "Chair" },
+      { image: "images/chair/chair-14.jpg", name: "Chair 14", category: "Chair" },
+      { image: "images/chair/chair-15.jpg", name: "Chair 15", category: "Chair" },
+      { image: "images/chair/chair-16.jpg", name: "Chair 16", category: "Chair" },
+      { image: "images/chair/chair-17.jpg", name: "Chair 17", category: "Chair" },
+      { image: "images/chair/chair-18.jpg", name: "Chair 18", category: "Chair" },
+      { image: "images/chair/chair-19.jpg", name: "Chair 19", category: "Chair" },
+      { image: "images/chair/chair-20.jpg", name: "Chair 20", category: "Chair" },
+      { image: "images/chair/chair-21.jpg", name: "Chair 21", category: "Chair" },
+      { image: "images/chair/chair-22.jpg", name: "Chair 22", category: "Chair" },
+      { image: "images/chair/chair-23.jpg", name: "Chair 23", category: "Chair" },
+      { image: "images/chair/chair-24.jpg", name: "Chair 24", category: "Chair" },
+      { image: "images/chair/chair-25.jpg", name: "Chair 25", category: "Chair" },
+      { image: "images/chair/chair-26.jpg", name: "Chair 26", category: "Chair" },
+      { image: "images/chair/chair-27.jpg", name: "Chair 27", category: "Chair" },
+      { image: "images/chair/chair-28.jpg", name: "Chair 28", category: "Chair" },
+      { image: "images/chair/chair-29.jpg", name: "Chair 29", category: "Chair" },
+      { image: "images/chair/chair-30.jpg", name: "Chair 30", category: "Chair" },
+      { image: "images/chair/chair-31.jpg", name: "Chair 31", category: "Chair" },
+      { image: "images/chair/chair-32.jpg", name: "Chair 32", category: "Chair" },
+      { image: "images/chair/chair-33.jpg", name: "Chair 33", category: "Chair" },
+      { image: "images/chair/chair-34.jpg", name: "Chair 34", category: "Chair" },
+      { image: "images/chair/chair-35.jpg", name: "Chair 35", category: "Chair" },
+      { image: "images/chair/chair-36.jpg", name: "Chair 36", category: "Chair" },
+      { image: "images/chair/chair-37.jpg", name: "Chair 37", category: "Chair" },
+      { image: "images/chair/chair-38.jpg", name: "Chair 38", category: "Chair" },
+      { image: "images/chair/chair-39.jpg", name: "Chair 39", category: "Chair" },
+      { image: "images/chair/chair-40.jpg", name: "Chair 40", category: "Chair" },
+      { image: "images/chair/chair-41.jpg", name: "Chair 41", category: "Chair" },
+      { image: "images/chair/chair-42.jpg", name: "Chair 42", category: "Chair" },
+      { image: "images/chair/chair-43.jpg", name: "Chair 43", category: "Chair" },
+      { image: "images/chair/chair-44.jpg", name: "Chair 44", category: "Chair" },
+      { image: "images/chair/chair-45.jpg", name: "Chair 45", category: "Chair" },
+      { image: "images/chair/chair-46.jpg", name: "Chair 46", category: "Chair" },
+      { image: "images/chair/chair-47.jpg", name: "Chair 47", category: "Chair" },
+      { image: "images/chair/chair-48.jpg", name: "Chair 48", category: "Chair" },
+      { image: "images/chair/chair-49.jpg", name: "Chair 49", category: "Chair" },
+      { image: "images/chair/chair-50.jpg", name: "Chair 50", category: "Chair" },
+      { image: "images/almira/almira-01.jpg", name: "Almira 01", category: "Almira" },
+      { image: "images/almira/almira-02.jpg", name: "Almira 02", category: "Almira" },
+      { image: "images/almira/almira-03.jpg", name: "Almira 03", category: "Almira" },
+      { image: "images/almira/almira-04.jpg", name: "Almira 04", category: "Almira" },
+      { image: "images/almira/almira-05.jpg", name: "Almira 05", category: "Almira" },
+      { image: "images/almira/almira-06.jpg", name: "Almira 06", category: "Almira" },
+      { image: "images/almira/almira-07.jpg", name: "Almira 07", category: "Almira" },
+      { image: "images/almira/almira-08.jpg", name: "Almira 08", category: "Almira" },
+      { image: "images/almira/almira-09.jpg", name: "Almira 09", category: "Almira" },
+      { image: "images/almira/almira-10.jpg", name: "Almira 10", category: "Almira" },
+      { image: "images/almira/almira-11.jpg", name: "Almira 11", category: "Almira" },
+      { image: "images/almira/almira-12.jpg", name: "Almira 12", category: "Almira" },
+      { image: "images/almira/almira-13.jpg", name: "Almira 13", category: "Almira" },
+      { image: "images/almira/almira-14.jpg", name: "Almira 14", category: "Almira" },
+      { image: "images/almira/almira-15.jpg", name: "Almira 15", category: "Almira" },
+      { image: "images/almira/almira-16.jpg", name: "Almira 16", category: "Almira" },
+      { image: "images/almira/almira-17.jpg", name: "Almira 17", category: "Almira" },
+      { image: "images/almira/almira-18.jpg", name: "Almira 18", category: "Almira" },
+      { image: "images/almira/almira-19.jpg", name: "Almira 19", category: "Almira" },
+      { image: "images/almira/almira-20.jpg", name: "Almira 20", category: "Almira" },
+      { image: "images/almira/almira-21.jpg", name: "Almira 21", category: "Almira" },
+      { image: "images/almira/almira-22.jpg", name: "Almira 22", category: "Almira" },
+      { image: "images/almira/almira-23.jpg", name: "Almira 23", category: "Almira" },
+      { image: "images/almira/almira-24.jpg", name: "Almira 24", category: "Almira" },
+      { image: "images/almira/almira-25.jpg", name: "Almira 25", category: "Almira" },
+      { image: "images/almira/almira-26.jpg", name: "Almira 26", category: "Almira" },
+      { image: "images/almira/almira-27.jpg", name: "Almira 27", category: "Almira" },
+      { image: "images/almira/almira-28.jpg", name: "Almira 28", category: "Almira" },
+      { image: "images/almira/almira-29.jpg", name: "Almira 29", category: "Almira" },
+      { image: "images/almira/almira-30.jpg", name: "Almira 30", category: "Almira" },
+      { image: "images/almira/almira-31.jpg", name: "Almira 31", category: "Almira" },
+      { image: "images/almira/almira-32.jpg", name: "Almira 32", category: "Almira" },
+      { image: "images/almira/almira-33.jpg", name: "Almira 33", category: "Almira" },
+      { image: "images/almira/almira-34.jpg", name: "Almira 34", category: "Almira" },
+      { image: "images/almira/almira-35.jpg", name: "Almira 35", category: "Almira" },
+      { image: "images/almira/almira-36.jpg", name: "Almira 36", category: "Almira" },
+      { image: "images/almira/almira-37.jpg", name: "Almira 37", category: "Almira" },
+      { image: "images/almira/almira-38.jpg", name: "Almira 38", category: "Almira" },
+      { image: "images/almira/almira-39.jpg", name: "Almira 39", category: "Almira" },
+      { image: "images/almira/almira-40.jpg", name: "Almira 40", category: "Almira" },
+      { image: "images/almira/almira-41.jpg", name: "Almira 41", category: "Almira" },
+      { image: "images/almira/almira-42.jpg", name: "Almira 42", category: "Almira" },
+      { image: "images/almira/almira-43.jpg", name: "Almira 43", category: "Almira" },
+      { image: "images/almira/almira-44.jpg", name: "Almira 44", category: "Almira" },
+      { image: "images/almira/almira-45.jpg", name: "Almira 45", category: "Almira" },
+      { image: "images/almira/almira-46.jpg", name: "Almira 46", category: "Almira" },
+      { image: "images/almira/almira-47.jpg", name: "Almira 47", category: "Almira" },
+      { image: "images/almira/almira-48.jpg", name: "Almira 48", category: "Almira" },
+      { image: "images/almira/almira-49.jpg", name: "Almira 49", category: "Almira" },
+      { image: "images/almira/almira-50.jpg", name: "Almira 50", category: "Almira" },
+      { image: "images/dressing-table/dressing-table-01.jpg", name: "Dressing Table 01", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-02.jpg", name: "Dressing Table 02", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-03.jpg", name: "Dressing Table 03", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-04.jpg", name: "Dressing Table 04", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-05.jpg", name: "Dressing Table 05", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-06.jpg", name: "Dressing Table 06", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-07.jpg", name: "Dressing Table 07", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-08.jpg", name: "Dressing Table 08", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-09.jpg", name: "Dressing Table 09", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-10.jpg", name: "Dressing Table 10", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-11.jpg", name: "Dressing Table 11", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-12.jpg", name: "Dressing Table 12", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-13.jpg", name: "Dressing Table 13", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-14.jpg", name: "Dressing Table 14", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-15.jpg", name: "Dressing Table 15", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-16.jpg", name: "Dressing Table 16", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-17.jpg", name: "Dressing Table 17", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-18.jpg", name: "Dressing Table 18", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-19.jpg", name: "Dressing Table 19", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-20.jpg", name: "Dressing Table 20", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-21.jpg", name: "Dressing Table 21", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-22.jpg", name: "Dressing Table 22", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-23.jpg", name: "Dressing Table 23", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-24.jpg", name: "Dressing Table 24", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-25.jpg", name: "Dressing Table 25", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-26.jpg", name: "Dressing Table 26", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-27.jpg", name: "Dressing Table 27", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-28.jpg", name: "Dressing Table 28", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-29.jpg", name: "Dressing Table 29", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-30.jpg", name: "Dressing Table 30", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-31.jpg", name: "Dressing Table 31", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-32.jpg", name: "Dressing Table 32", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-33.jpg", name: "Dressing Table 33", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-34.jpg", name: "Dressing Table 34", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-35.jpg", name: "Dressing Table 35", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-36.jpg", name: "Dressing Table 36", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-37.jpg", name: "Dressing Table 37", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-38.jpg", name: "Dressing Table 38", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-39.jpg", name: "Dressing Table 39", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-40.jpg", name: "Dressing Table 40", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-41.jpg", name: "Dressing Table 41", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-42.jpg", name: "Dressing Table 42", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-43.jpg", name: "Dressing Table 43", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-44.jpg", name: "Dressing Table 44", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-45.jpg", name: "Dressing Table 45", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-46.jpg", name: "Dressing Table 46", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-47.jpg", name: "Dressing Table 47", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-48.jpg", name: "Dressing Table 48", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-49.jpg", name: "Dressing Table 49", category: "Dressing Table" },
+      { image: "images/dressing-table/dressing-table-50.jpg", name: "Dressing Table 50", category: "Dressing Table" }
+    ];
+
+    const categories = ["All", "Sofa", "Bed", "Dining", "Center Table", "Chair", "Almira", "Dressing Table"];
+    const grid = document.getElementById("productGrid");
+    const filters = document.getElementById("filters");
+    let activeCategory = "All";
+
+    function renderFilters() {
+      filters.innerHTML = categories.map(category =>
+        `<button class="filter-btn ${category === activeCategory ? "active" : ""}" type="button" data-filter="${category}">${category}</button>`
+      ).join("");
+      filters.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.filter;
+          renderFilters();
+          renderProducts();
+        });
+      });
+    }
+
+    function renderProducts() {
+      const visible = activeCategory === "All"
+        ? products
+        : products.filter(product => product.category === activeCategory);
+
+      if (!visible.length) {
+        grid.innerHTML = '<div class="empty-state">Products in this category will be added soon.</div>';
+        return;
+      }
+
+      grid.innerHTML = visible.map((product, index) => `
+        <article class="product-card">
+          <div class="product-image" role="button" tabindex="0" data-product-index="${products.indexOf(product)}"
+               aria-label="View photos of ${escapeHTML(product.name)}">
+            <img src="${escapeHTML(product.image)}" alt="${escapeHTML(product.name)}" loading="lazy">
+          </div>
+          <div class="product-info">
+            <p class="product-category">${escapeHTML(product.category)}</p>
+            <h3 class="product-name">${escapeHTML(product.name)}</h3>
+            <p class="product-price">Inbox for Price</p>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll(".product-image").forEach(holder => {
+        const img = holder.querySelector("img");
+        img.addEventListener("error", function() {
+          const pathText = this.getAttribute("src");
+          this.remove();
+          const placeholder = document.createElement("div");
+          placeholder.className = "image-placeholder";
+          placeholder.innerHTML = `<strong>Product Image</strong><span>Click to view product photos</span><code>${escapeHTML(pathText)}</code>`;
+          holder.appendChild(placeholder);
+        }, { once: true });
+
+        const open = () => openProductGallery(products[Number(holder.dataset.productIndex)]);
+        holder.addEventListener("click", open);
+        holder.addEventListener("keydown", event => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+          }
+        });
+      });
+    }
+
+    // PRODUCT PHOTO GALLERY: each product uses its main image plus optional extra gallery paths.
+    const galleryModal = document.getElementById("galleryModal");
+    const galleryMainImage = document.getElementById("galleryMainImage");
+    const galleryTitle = document.getElementById("galleryTitle");
+    const galleryCounter = document.getElementById("galleryCounter");
+    const galleryThumbs = document.getElementById("galleryThumbs");
+    let currentGalleryImages = [];
+    let currentGalleryIndex = 0;
+    let lastGalleryTrigger = null;
+
+    function openProductGallery(product) {
+      currentGalleryImages = [product.image, ...(product.gallery || [])].filter(Boolean);
+      currentGalleryIndex = 0;
+      lastGalleryTrigger = document.activeElement;
+      galleryTitle.textContent = product.name;
+      galleryModal.classList.add("open");
+      galleryModal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      renderGalleryImage();
+      document.getElementById("galleryClose").focus();
+    }
+
+    function renderGalleryImage() {
+      const imagePath = currentGalleryImages[currentGalleryIndex];
+      galleryMainImage.style.display = "block";
+      galleryMainImage.src = imagePath;
+      galleryMainImage.alt = galleryTitle.textContent;
+      galleryMainImage.onerror = function() {
+        this.style.display = "none";
+        const stage = document.getElementById("galleryStage");
+        let placeholder = stage.querySelector(".gallery-image-placeholder");
+        if (!placeholder) {
+          placeholder = document.createElement("div");
+          placeholder.className = "image-placeholder gallery-image-placeholder";
+          stage.insertBefore(placeholder, document.getElementById("galleryNext"));
+        }
+        placeholder.innerHTML = `<strong>Product Image</strong><span>Check this image path</span><code>${escapeHTML(imagePath)}</code>`;
+      };
+      const oldPlaceholder = document.querySelector(".gallery-image-placeholder");
+      if (oldPlaceholder) oldPlaceholder.remove();
+
+      galleryCounter.textContent = `${currentGalleryIndex + 1} / ${currentGalleryImages.length}`;
+      document.getElementById("galleryPrev").style.display = currentGalleryImages.length > 1 ? "block" : "none";
+      document.getElementById("galleryNext").style.display = currentGalleryImages.length > 1 ? "block" : "none";
+      galleryThumbs.innerHTML = currentGalleryImages.length > 1
+        ? currentGalleryImages.map((src, index) => `
+            <button type="button" class="gallery-thumb ${index === currentGalleryIndex ? "active" : ""}"
+                    data-gallery-index="${index}" aria-label="Show photo ${index + 1}">
+              <img src="${escapeHTML(src)}" alt="">
+            </button>
+          `).join("")
+        : "";
+      galleryThumbs.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          currentGalleryIndex = Number(button.dataset.galleryIndex);
+          renderGalleryImage();
+        });
+      });
+    }
+
+    function changeGalleryImage(direction) {
+      if (currentGalleryImages.length < 2) return;
+      currentGalleryIndex = (currentGalleryIndex + direction + currentGalleryImages.length) % currentGalleryImages.length;
+      renderGalleryImage();
+    }
+
+    function closeProductGallery() {
+      galleryModal.classList.remove("open");
+      galleryModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      if (lastGalleryTrigger && typeof lastGalleryTrigger.focus === "function") lastGalleryTrigger.focus();
+    }
+
+    document.getElementById("galleryClose").addEventListener("click", closeProductGallery);
+    document.getElementById("galleryPrev").addEventListener("click", () => changeGalleryImage(-1));
+    document.getElementById("galleryNext").addEventListener("click", () => changeGalleryImage(1));
+    galleryModal.addEventListener("click", event => {
+      if (event.target === galleryModal) closeProductGallery();
+    });
+    document.addEventListener("keydown", event => {
+      if (!galleryModal.classList.contains("open")) return;
+      if (event.key === "Escape") closeProductGallery();
+      if (event.key === "ArrowLeft") changeGalleryImage(-1);
+      if (event.key === "ArrowRight") changeGalleryImage(1);
+    });
+
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[char]));
+    }
+
+    document.querySelectorAll(".nav a[data-category]").forEach(link => {
+      link.addEventListener("click", () => {
+        activeCategory = link.dataset.category;
+        renderFilters();
+        renderProducts();
+      });
+    });
+
+    // Add your Instagram profile URL here when ready.
+    const instagramURL = "";
+    if (instagramURL) {
+      document.getElementById("instagramTop").href = instagramURL;
+      document.getElementById("instagramFooter").href = instagramURL;
+      document.getElementById("instagramTop").target = "_blank";
+      document.getElementById("instagramFooter").target = "_blank";
+    } else {
+      ["instagramTop", "instagramFooter"].forEach(id => {
+        document.getElementById(id).addEventListener("click", event => {
+          event.preventDefault();
+          alert("Add your Instagram profile URL in the instagramURL variable near the bottom of the HTML file.");
+        });
+      });
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
